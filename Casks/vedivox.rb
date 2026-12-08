@@ -1,8 +1,8 @@
 # Rendered by `make cask` from packaging/homebrew/vedivox.rb.template — edit the
 # template, not this file. Lives in the owner's homebrew-tap.
 cask "vedivox" do
-  version "0.5.0"
-  sha256 "e8658e43be86dbde2fdddf9d95a1aedb55b1cead63285112861bac34eea1fb47"
+  version "0.6.0"
+  sha256 "b7c9d1d04550d8a72250a59d50e4e61111ba14b9235e8fbdc8cdbb26966f31ec"
 
   url "https://github.com/dimstunt/vedivox/releases/download/v#{version}/Vedivox-#{version}.zip"
   name "Vedivox"
