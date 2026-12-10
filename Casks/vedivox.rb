@@ -1,8 +1,8 @@
 # Rendered by `make cask` from packaging/homebrew/vedivox.rb.template — edit the
 # template, not this file. Lives in the owner's homebrew-tap.
 cask "vedivox" do
-  version "0.6.0"
-  sha256 "b7c9d1d04550d8a72250a59d50e4e61111ba14b9235e8fbdc8cdbb26966f31ec"
+  version "0.6.1"
+  sha256 "b0304d32104b4e73d163a21737326ecda7e35b4ded8123e9f3d6d40bfb30d919"
 
   url "https://github.com/dimstunt/vedivox/releases/download/v#{version}/Vedivox-#{version}.zip"
   name "Vedivox"
@@ -14,19 +14,21 @@ cask "vedivox" do
     strategy :github_latest
   end
 
+  # The app updates itself (Sparkle); `brew upgrade` leaves it alone unless --greedy.
+  auto_updates true
   # The app needs macOS 14.4; Homebrew can only say "Sonoma or later".
   depends_on arch: :arm64
   depends_on macos: :sonoma
 
   app "Vedivox-#{version}/Vedivox.app"
-  binary "Vedivox-#{version}/vedivox"
-  binary "Vedivox-#{version}/vedivox-mcp"
+  # Inside the app, so its own updates bring new commands too.
+  binary "#{appdir}/Vedivox.app/Contents/Helpers/vedivox"
+  binary "#{appdir}/Vedivox.app/Contents/Helpers/vedivox-mcp"
 
   # Meetings, audio and voice profiles are the user's data: `brew uninstall
   # --zap` must not delete them. Remove them by hand if you mean it:
   #   ~/Library/Application Support/Vedivox
   #   ~/Library/Preferences/com.dimstunt.Vedivox.plist
-  #   ~/Library/Application Support/FluidAudio (speech models, ~1.2 GB, shared with other FluidAudio apps)
   zap trash: [
     "~/Library/Caches/com.dimstunt.Vedivox",
     "~/Library/HTTPStorages/com.dimstunt.Vedivox",
